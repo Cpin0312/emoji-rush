@@ -395,7 +395,7 @@ function build(k){const a=$('app');window.scrollTo(0,0);
     const ck='r'+r.round;if(celebrated!==ck){celebrated=ck;if(w&&!r.practice){confetti(mine&&mine.win?140:50);if(sndOn()&&mine&&mine.win)fanfare();else if(sndOn())beep(660,.2,'triangle',.1)}else if(sndOn())beep(520,.2,'sine',.08)}return}
   if(k==='final'){a.innerHTML=hdr()+`<div id="ban"></div><h1>🏆<small>${T('final')}</small></h1><div class="card">${lbRows()}</div>${isHost()?`<button class="btn" data-a="lobby" type="button">${T('toLobby')}</button>`:''}`;
     if(celebrated!=='final'){celebrated='final';confetti(100);if(sndOn())fanfare()}return}}
-function drawPicks(){const el=$('picks');if(!el)return;el.innerHTML=[0,1,2,3].map(i=>`<div class="slot ${picks[i]?'on':''}">${picks[i]?emo(picks[i]):''}</div>`).join('');
+function drawPicks(){const el=$('picks');if(!el)return;el.innerHTML=[0,1,2,3].map(i=>`<div class="slot ${picks[i]?'on':''}"${picks[i]?` data-e="${picks[i]}" style="cursor:pointer"`:''}>${picks[i]?emo(picks[i]):''}</div>`).join('');
   document.querySelectorAll('.eb').forEach(b=>b.classList.toggle('sel',picks.includes(b.dataset.e)));
   const st=$('pst');if(st)st.textContent=pending?T('checking'):Date.now()-wrongT<1600?T('wrong'):T('target')}
 // 動く部分だけを書きかえる
@@ -414,6 +414,7 @@ function onState(){ui()}
 
 // ---------- ボタン ----------
 $('app').addEventListener('click',e=>{const eb=e.target.closest('.eb');if(eb){tap(eb.dataset.e);return}
+  const sl=e.target.closest('#picks .slot[data-e]');if(sl){tap(sl.dataset.e);return}// えらんだ絵文字を もう一度タップで とりけす
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='rules'){modal(rulesHTML());return}
   if(a==='qr'){modal(qrHTML());return}
